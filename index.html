@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>质点历险记</title>
+<meta name="claude:search" content="边玩边复习大学物理的闯关小游戏，画面是蓝色洞洞板墙上的木头滚珠轨道，主角是一颗小弹珠。九章，每章有公式速记卡、一个可以动手的物理小实验、拼解题步骤、二选一快问和选择题，另有公式本、错题本和模拟卷。College physics review game, marble run, formula flashcards, physics simulations, quiz.">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+@font-face{font-family:Bead;src:url(title.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--wall:#1f6fe0;--hole:#175bc0;--lip:#3f8af2;--on:#fff;--paper:#fff;--soft:#e8f0ff;--line:#c9d8f3;--ink:#0c1a33;--mute:#4a5b7a;
+--wood:#f4cb90;--wood2:#c98f49;--wood3:#ffe2b6;--red:#ee3b2b;--red2:#b32418;--yel:#ffcd2b;--yel2:#c99300;--ok:#0c7f4f;--okb:#d5f3e2;--no:#c42a1b;--nob:#ffe0db;--steel:#e6edf7;--steel2:#a5b4cc;--blue:#1f6fe0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#12336b;--hole:#0b2450;--lip:#1f4b94;--paper:#0b1a35;--soft:#16305e;--line:#2a4a80;--ink:#eaf1ff;--mute:#a9bbdc;
+--wood:#d39f5c;--wood2:#8d5f28;--wood3:#ecc48a;--red:#ff5b49;--red2:#a92a1c;--yel:#ffcd2b;--yel2:#a87a00;--ok:#5fd99c;--okb:#123f35;--no:#ff9586;--nob:#4a1f2a;--steel:#d6e0ef;--steel2:#8698b6;--blue:#5f9cf5}}
+:root[data-theme=dark]{color-scheme:dark;--wall:#12336b;--hole:#0b2450;--lip:#1f4b94;--paper:#0b1a35;--soft:#16305e;--line:#2a4a80;--ink:#eaf1ff;--mute:#a9bbdc;
+--wood:#d39f5c;--wood2:#8d5f28;--wood3:#ecc48a;--red:#ff5b49;--red2:#a92a1c;--yel:#ffcd2b;--yel2:#a87a00;--ok:#5fd99c;--okb:#123f35;--no:#ff9586;--nob:#4a1f2a;--steel:#d6e0ef;--steel2:#8698b6;--blue:#5f9cf5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.65 "PingFang SC","HarmonyOS Sans SC",MiSans,"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t{font-family:Bead,"PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:400;line-height:1.15;margin:0}
+p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+svg{display:block}[hidden]{display:none!important}
+.peg{background:var(--wall) radial-gradient(circle at 50% 50%,var(--hole) 0 3px,var(--lip) 3.4px 4.2px,transparent 4.8px) 7px 5px/30px 30px}
+.wrap{max-width:1080px;margin:auto;padding-inline:16px}.nar{max-width:620px}
+.pri,.sec{display:block;width:100%;min-height:54px;border-radius:16px;padding:9px 16px 11px;font:400 20px/1.25 Bead,"PingFang SC",sans-serif;text-align:center}
+.pri{background:var(--yel);color:#201700;box-shadow:inset 0 -5px 0 var(--yel2)}.sec{background:var(--paper);color:var(--ink);box-shadow:inset 0 -5px 0 var(--line)}
+.pri:active,.sec:active{transform:translateY(2px)}.pri:disabled,.sec:disabled{background:var(--hole);color:var(--on);box-shadow:none;opacity:.7;cursor:default;transform:none}
+.panel{background:var(--paper);border-radius:20px;padding:18px}
+.katex{font-size:1.08em}.nw{white-space:nowrap}.big .katex{font-size:1.28em}.katex-display{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* 首页 */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero h1{color:var(--on);font-size:clamp(50px,15.2vw,92px);letter-spacing:-.01em;padding-top:20px}
+.hero p{color:var(--on);font-weight:600;line-height:1.45;margin-top:4px}
+.snd{position:absolute;top:10px;right:10px;min-height:44px;padding:0 10px;color:var(--on);font-size:14px;font-weight:600;z-index:2}
+#run1{width:100%;margin-top:-6px;overflow:visible}
+.top{display:grid;gap:12px;padding-block:14px 4px}
+.sign{background:var(--wood);color:#2b1a05;border-radius:14px;box-shadow:inset 0 -5px 0 var(--wood2),inset 0 3px 0 var(--wood3);padding:11px 16px 15px;display:flex;align-items:center;gap:12px;font-weight:600}
+.sign b{font:400 23px/1 Bead,sans-serif;white-space:nowrap}
+.rail{flex:1;height:14px;border-radius:9px;background:#0000002e;position:relative}
+.rail i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--red)}
+.go{display:grid;gap:2px;min-height:64px}.go small{font:600 14px/1.3 "PingFang SC",system-ui,sans-serif}
+.map{padding-block:26px 8px}.map h2{color:var(--on);font-size:27px;margin-bottom:6px}
+.stn{display:block;width:100%;position:relative;color:var(--on);text-align:left}
+.stn svg{width:100%;height:auto;overflow:visible}
+.stn span{position:absolute;top:9%;left:40%;right:2%;display:block}
+.stn:nth-child(even) span{left:2%;right:40%}
+.stn small{font-size:14px;font-weight:600;display:block;line-height:1.35}.stn .t{font-size:clamp(23px,6.4vw,28px);display:block;margin:1px 0 2px}
+.dots{display:flex;gap:6px;margin-top:8px}.dots i{width:13px;height:13px;border-radius:50%;background:var(--hole);box-shadow:inset 0 0 0 2px var(--on)}.dots i.on{background:var(--yel);box-shadow:inset 0 0 0 2px var(--yel)}
+.tools{display:grid;gap:12px;padding-block:20px 8px}
+.tools button{background:var(--paper);border-radius:18px;box-shadow:inset 0 -5px 0 var(--line);padding:13px 16px 17px;text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center}
+.tools svg{width:52px}.tools .t{font-size:22px;display:block}.tools small{font-size:14px;line-height:1.45;color:var(--mute);display:block}.tools em{font:400 21px Bead,sans-serif;color:var(--no);white-space:nowrap}
+footer{color:var(--on);font-size:14px;line-height:1.75;padding-block:20px 40px}footer .wrap{max-width:1080px}footer p{max-width:46em}footer p+p{margin-top:8px}
+@media(min-width:640px){.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;min-height:330px}.hero .say{align-self:center;padding-bottom:40px}#run1{margin-top:20px}
+.hero h1{font-size:clamp(54px,8vw,92px)}
+.top{grid-template-columns:1.2fr 1fr;align-items:stretch}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{grid-template-columns:46px minmax(0,1fr)}.tools em{grid-column:2;margin-top:-6px}}
+@media(max-width:379px){.stn:nth-child(even) span{top:4%}}
+@media(min-width:700px){.stns{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}.stn .t{font-size:26px}.stn span{top:2%}}
+@media(min-width:1040px){.stns{grid-template-columns:repeat(3,1fr)}.stn .t{font-size:24px}}
+</style>
+<main id="home" class="peg">
+  <section class="hero">
+    <button class="snd" id="snd" aria-pressed="false">声音关</button>
+    <div class="wrap">
+      <div class="say"><h1>质点历险记</h1><p>大学物理期末复习，边玩边记公式</p></div>
+      <svg id="run1" viewBox="0 0 390 292" role="img" aria-label="一颗小弹珠沿着木头轨道滚下来，绕过一个圈"></svg>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="top">
+      <div class="sign"><b id="cnt">0/45</b><div class="rail"><i id="bar0" style="width:0"></i></div><span id="cntt">关已通过</span></div>
+      <button class="pri go" id="go"></button>
+    </div>
+    <section class="map"><h2>九个机关，哪个都能直接玩</h2><div class="stns" id="stns"></div></section>
+    <div class="tools" id="tools"></div>
+  </div>
+  <footer><div class="wrap">
+    <p>题目和公式按 19 份课件整理，页码都指 PDF 的页码。例题和作业题的答案重新算过，跟课件对不上的地方在解析里写明了。模拟卷里的题是自编的，不是往年真题。</p>
+    <p>牛顿环、光程和半波损失那部分课件没有收到，用常见教材的内容补了两张卡片和两道题，都标了“补充”。每章通关后的课外小知识也不在课件里，不用背。</p>
+    <p>进度只存在这台设备的浏览器里。标题字体是猫啃珠圆体，公式用 KaTeX 排版。</p>
+  </div></footer>
+</main>
+
+<style>
+/* 关卡通用 */
+#play{min-height:100vh;min-height:100dvh;background:var(--wall);padding-bottom:28px}
+.bar{position:sticky;top:0;z-index:5;background:var(--wall);color:var(--on)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.bar .t{font-size:21px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar span{font-weight:600;font-size:15px;white-space:nowrap}
+.bar .prog{height:5px;background:var(--hole)}.bar .prog i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.back{min-width:44px;min-height:44px;display:grid;place-items:center;margin-left:-12px}.back svg{width:24px}
+.tog{min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--on)}
+.stack{display:grid;gap:12px;padding-top:6px}
+/* 章节页 */
+.ch header{color:var(--on)}.ch header .wrap{padding-top:4px}.ch header svg{width:100%;max-width:560px;margin:auto}
+.ch h2{font-size:clamp(33px,9vw,50px);margin-top:4px}.ch header p{font-size:17px;line-height:1.5;margin-top:6px;font-weight:600}
+.lv{display:grid;gap:11px;margin:18px auto 12px}
+.lv button{background:var(--paper);border-radius:18px;box-shadow:inset 0 -5px 0 var(--line);padding:12px 16px 16px 12px;text-align:left;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:13px;align-items:center}
+.lv svg{width:54px}.lv .t{font-size:22px;display:block}.lv small{font-size:14px;line-height:1.45;color:var(--mute);display:block}
+.lv em{font:400 16px/1 Bead,sans-serif;color:var(--ok);background:var(--okb);border-radius:20px;padding:7px 11px 8px;white-space:nowrap}
+.lv .main{box-shadow:inset 0 -5px 0 var(--yel2);background:var(--yel);color:#201700}.lv .main small{color:#5a4100}.lv .main em{background:#fff;color:#0c7f4f}
+.egg{background:var(--soft);border-radius:18px;padding:14px 16px;line-height:1.6;margin:4px auto 0}.egg b{font:400 18px/1.3 Bead,sans-serif;display:block;margin-bottom:3px}
+@media(min-width:760px){.lv{grid-template-columns:1fr 1fr}.lv .main{grid-column:1/-1}}
+/* 速记卡 */
+.card h3{font-size:28px}.card .fx{background:var(--soft);border-radius:14px;padding:20px 10px;margin:14px 0;overflow-x:auto;text-align:center;font-size:18px}
+.card dl{display:grid;gap:10px}.card dt{font:400 16px/1.4 Bead,sans-serif;color:var(--blue)}.card dt.w{color:var(--no)}
+.card .ref{font-size:14px;color:var(--mute);margin-top:14px}
+.hid{position:relative}.hid>*{visibility:hidden}.hid::after{content:"点一下看公式";position:absolute;inset:0;display:grid;place-items:center;background:var(--wood);color:#2b1a05;border-radius:14px;box-shadow:inset 0 -5px 0 var(--wood2);font:400 18px Bead,sans-serif;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1.7fr;gap:10px}
+/* 做题 */
+.q{font-size:17px;line-height:1.7;font-weight:600}.q .katex{font-weight:400}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{background:var(--soft);border-radius:14px;padding:11px 14px;min-height:52px;text-align:left;line-height:1.5;display:flex;align-items:center;gap:11px;width:100%}
+.opt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--steel2);display:grid;place-items:center;font:700 15px/1 system-ui,sans-serif;font-style:normal}
+.opt.y{background:var(--okb)}.opt.y i{background:var(--ok);box-shadow:none;color:var(--paper)}.opt.n{background:var(--nob)}.opt.n i{background:var(--no);box-shadow:none;color:var(--paper)}.opt.sel i{background:var(--blue);box-shadow:none}
+.why{border-radius:14px;padding:13px 15px;margin-top:14px;line-height:1.7;background:var(--soft)}.why b{font:400 20px/1.3 Bead,sans-serif;display:block;margin-bottom:4px}.why.y b{color:var(--ok)}.why.n b{color:var(--no)}
+.why .ref{font-size:14px;color:var(--mute);display:block;margin-top:6px}.lk{min-height:44px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+/* 拼解答 */
+.done1{display:grid;gap:8px;margin-top:14px;counter-reset:s}
+.done1 li{counter-increment:s;background:var(--okb);border-radius:12px;padding:10px 12px 10px 42px;position:relative;line-height:1.55;overflow-x:auto}
+.done1 li::before{content:counter(s);position:absolute;left:11px;top:11px;width:23px;height:23px;border-radius:50%;background:var(--ok);color:var(--paper);display:grid;place-items:center;font:700 14px/1 system-ui,sans-serif}
+.done1 .slot{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}.done1 .slot::before{background:var(--steel2)}
+.pool{display:grid;gap:9px}
+.pool button{background:var(--wood);color:#2b1a05;border-radius:13px;box-shadow:inset 0 -4px 0 var(--wood2);padding:11px 14px 14px;text-align:left;line-height:1.55;overflow-x:auto}
+.pool button.bad{background:var(--nob);color:var(--mute);box-shadow:none;text-decoration:line-through;cursor:default}
+.shake{animation:shk .36s}@keyframes shk{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+/* 岔道口 */
+.fk svg{width:100%}.fk .q{text-align:center;color:var(--on);font-size:19px;min-height:3.4em;display:grid;align-content:center}
+.lr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lr button{background:var(--paper);border-radius:16px;box-shadow:inset 0 -5px 0 var(--line);padding:14px 10px 18px;min-height:84px;font-weight:600;line-height:1.4;font-size:17px}
+.lr button.y{background:var(--okb);box-shadow:inset 0 -5px 0 var(--ok)}.lr button.n{background:var(--nob);box-shadow:inset 0 -5px 0 var(--no)}
+/* 实验 */
+.lab .cv{background:var(--paper);border-radius:20px;overflow:hidden;position:relative}.lab canvas{display:block;width:100%}
+.lab .task{color:var(--on);font-size:17px;line-height:1.6;font-weight:600}.lab .task .katex{font-weight:400}
+.ctl{display:grid;gap:10px}.ctl:empty{display:none}
+.sl{background:var(--paper);border-radius:16px;padding:9px 14px 8px}.sl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.sl output{font:400 22px/1.2 Bead,sans-serif;color:var(--blue)}
+.sl div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.sl div button{height:44px;border-radius:12px;background:var(--soft);font:700 22px/1 system-ui,sans-serif}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:var(--line)}input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--red);margin-top:-9px;border:0;box-shadow:inset -4px -4px 0 var(--red2)}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--red);border:0}
+.sg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:7px 8px 7px 14px;font-weight:600}
+.sg div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.sg button{min-height:44px;border-radius:11px;background:var(--soft);font-weight:600;line-height:1.25;padding:4px}.sg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.sg.y{box-shadow:inset 0 0 0 3px var(--ok)}.sg.n{box-shadow:inset 0 0 0 3px var(--no)}.sg.solo{grid-template-columns:minmax(0,1fr);padding:8px}
+.fb{background:var(--paper);border-radius:18px;padding:14px 16px;line-height:1.7}.fb b{font:400 21px/1.3 Bead,sans-serif;display:block;margin-bottom:3px}.fb.y b{color:var(--ok)}.fb.n b{color:var(--no)}
+/* 结算、公式本、弹窗 */
+.fin{text-align:center;padding-top:14px}.fin h2{font-size:38px;color:var(--on)}.fin>p{color:var(--on);font-size:17px;font-weight:600;margin-top:6px}.fin svg.m{width:150px;margin:auto}
+.fin .panel,.fin .egg{text-align:left}
+.find{width:100%;height:50px;border:0;border-radius:14px;padding:0 16px;background:var(--paper);color:var(--ink);font:600 16px system-ui,sans-serif}
+details{background:var(--paper);border-radius:18px;overflow:hidden}summary{cursor:pointer;padding:14px 16px;font:400 21px/1.3 Bead,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:"+";font:700 24px/1 system-ui,sans-serif;color:var(--blue)}[open]>summary::after{content:"−"}
+.fl{padding:0 16px 6px}.fl li{border-top:2px solid var(--soft);padding:12px 0}.fl h3{font-size:18px}.fl .fx{overflow-x:auto;padding:8px 0;font-size:17px}.fl p{font-size:15px;color:var(--mute);line-height:1.6}
+.fl .hid::after{font-size:15px}
+.rows{display:grid;gap:8px;margin-top:10px}.rows div{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}.rows i{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.rows i u{display:block;height:100%;background:var(--blue)}
+dialog{border:0;border-radius:22px;padding:20px;max-width:560px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#06122bb8}dialog .sec{margin-top:16px;background:var(--soft)}
+</style>
+<div id="play" hidden></div>
+<dialog id="pop"></dialog>
+<script src="katex/katex.min.js"></script>
+<script src="content.js"></script>
+<script src="art.js"></script>
+<script src="labs.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
